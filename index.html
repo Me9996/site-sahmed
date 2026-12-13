@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAHMED - Plomberie, chauffage, climatisation et rénovation à Neuilly-Plaisance.">
+  <title>SAHMED | Plomberie & Rénovation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --blue: #168cff;
+      --dark: #080d16;
+      --dark2: #101927;
+      --white: #ffffff;
+      --grey: #aab6c5;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: rgba(8, 13, 22, 0.96);
+      border-bottom: 1px solid #1d2b3d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 14px;
+      color: #dce5ef;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-button {
+      background: var(--blue);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* ACCUEIL */
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 85% 40%, rgba(22,140,255,.22), transparent 40%),
+        linear-gradient(110deg, #080d16 45%, #101d30);
+      padding: 85px 0;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #70baff;
+      border: 1px solid #2369a8;
+      background: rgba(22,140,255,.08);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.08;
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      color: var(--grey);
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0873d7;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid #53677e;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: #70baff;
+    }
+
+    /* BANDEAU */
+
+    .info-strip {
+      background: #111d2b;
+      border-top: 1px solid #243448;
+      border-bottom: 1px solid #243448;
+      padding: 22px 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .info-grid div {
+      color: #dce5ef;
+      font-weight: bold;
+    }
+
+    .info-grid span {
+      color: var(--blue);
+      margin-right: 7px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title small {
+      color: var(--blue);
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin-top: 9px;
+    }
+
+    .section-title p {
+      color: var(--grey);
+      margin-top: 10px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #0c1420;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: #131f2e;
+      border: 1px solid #26384d;
+      border-radius: 12px;
+      padding: 30px;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: rgba(22,140,255,.13);
+      display: grid;
+      place-items: center;
+      color: #57adff;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--grey);
+      font-size: 15px;
+    }
+
+    /* PRESENTATION */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-visual {
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #24415f;
+  background: white;
+}
+
+.about-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+    .about-visual strong {
+      display: block;
+      font-size: 65px;
+      color: var(--blue);
+      letter-spacing: 5px;
+    }
+
+    .about-visual span {
+      color: #cbd8e6;
+      letter-spacing: 3px;
+    }
+
+    .about-text h2 {
+      font-size: 35px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span {
+      color: var(--blue);
+    }
+
+    .about-text p {
+      color: var(--grey);
+      margin-bottom: 17px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #0c1420;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-card {
+      background: #131f2e;
+      border: 1px solid #26384d;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .contact-card h3 {
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      margin: 17px 0;
+      color: var(--grey);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item strong {
+      color: white;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-item a:hover {
+      color: var(--blue);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #060a11;
+      border-top: 1px solid #1c2a3a;
+      padding: 28px 0;
+      text-align: center;
+      color: #8999aa;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      nav {
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding-left: 15px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 29px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#accueil" class="logo">SAHMED<span>.</span></a>
+
+        <div class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#apropos">À propos</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <a href="tel:0665916235" class="nav-button">Nous appeler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-content">
+          <div class="tag">PLOMBERIE · CHAUFFAGE · RÉNOVATION</div>
+
+          <h1>
+            Votre confort,<br>
+            <span>notre priorité.</span>
+          </h1>
+
+          <p>
+            L'entreprise SAHMED vous accompagne dans vos projets
+            de plomberie, chauffage, climatisation et rénovation.
+            Contactez-nous pour échanger sur vos besoins.
+          </p>
+
+          <div class="buttons">
+            <a href="tel:0665916235" class="btn btn-primary">
+              Appeler maintenant
+            </a>
+
+            <a href="#services" class="btn btn-secondary">
+              Découvrir nos services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="info-strip">
+      <div class="container info-grid">
+        <div><span>●</span> Plomberie</div>
+        <div><span>●</span> Chauffage & climatisation</div>
+        <div><span>●</span> Rénovation</div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="container">
+
+        <div class="section-title">
+          <small>Nos prestations</small>
+          <h2>Nos domaines d'expertise</h2>
+          <p>Des solutions adaptées à vos besoins et à votre logement.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon">♨</div>
+            <h3>Plomberie</h3>
+            <p>Installations et travaux de plomberie pour votre logement.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🔥</div>
+            <h3>Chauffage</h3>
+            <p>Solutions de chauffage pour améliorer votre confort au quotidien.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">❄</div>
+            <h3>Climatisation</h3>
+            <p>Installation de solutions de climatisation adaptées à vos espaces.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">♻</div>
+            <h3>Pompes à chaleur</h3>
+            <p>Solutions de pompes à chaleur pour votre habitation.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Rénovation</h3>
+            <p>Travaux de rénovation et amélioration de votre intérieur.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">💧</div>
+            <h3>Installations d'eau et de gaz</h3>
+            <p>Travaux et installations liés aux réseaux d'eau et de gaz.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container about-grid">
+
+       <div class="about-visual">
+ <img src="./carte-visite.webp" alt="Carte de visite SAHMED">
+</div>
+
+        <div class="about-text">
+          <div class="tag">À PROPOS DE NOUS</div>
+          <h2>Des solutions pour votre <span>habitat.</span></h2>
+
+          <p>
+            SAHMED intervient dans différents domaines liés
+            au confort et à l'amélioration de votre habitation.
+          </p>
+
+          <p>
+            Plomberie, chauffage, climatisation, pompes à chaleur
+            et rénovation : contactez-nous pour présenter votre projet.
+          </p>
+
+          <a href="#contact" class="btn btn-primary">
+            Nous contacter
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <div class="section-title">
+          <small>Restons en contact</small>
+          <h2>Parlons de votre projet</h2>
+          <p>Contactez l'entreprise SAHMED pour toute demande d'information.</p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-card">
+            <h3>Nos coordonnées</h3>
+
+            <div class="contact-item">
+              <strong>Téléphone 1</strong>
+              <a href="tel:0665916235">06 65 91 62 35</a>
+            </div>
+
+            <div class="contact-item">
+              <strong>Téléphone 2</strong>
+              <a href="tel:0668927987">06 68 92 79 87</a>
+            </div>
+
+            <div class="contact-item">
+              <strong>E-mail</strong>
+              <a href="mailto:entreprise.sahmed13@gmail.com">
+                entreprise.sahmed13@gmail.com
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <strong>Localisation</strong>
+              Neuilly-Plaisance
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>Une demande de renseignement ?</h3>
+
+            <p style="color: #aab6c5; margin-bottom: 25px;">
+              Vous avez un projet de plomberie, de chauffage,
+              de climatisation ou de rénovation ?
+              Envoyez-nous un e-mail pour nous en parler.
+            </p>
+
+            <a
+              class="btn btn-primary"
+              href="mailto:entreprise.sahmed13@gmail.com?subject=Demande%20de%20renseignement"
+            >
+              Envoyer un e-mail
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>SAHMED</strong> · Plomberie, chauffage et rénovation
+      <br>
+      © 2026 SAHMED - Tous droits réservés.
+    </div>
+  </footer>
+
+</body>
+</html>
